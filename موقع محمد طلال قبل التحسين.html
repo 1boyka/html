@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوفينغ هومز - فندق فاخر للكلاب</title>
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== المتغيرات والتصميم العام (ثيم داكن) ===== */
+        :root {
+            --primary: #bb86fc;        /* بنفسجي فاتح */
+            --secondary: #03dac6;       /* تركواز */
+            --light: #1e1e1e;           /* أسود خفيف */
+            --dark: #ffffff;             /* أبيض للنصوص */
+            --accent: #cf6679;            /* وردي محايد */
+            --success: #5cb85c;
+            --danger: #d9534f;
+            --white: #121212;             /* خلفية داكنة */
+            --card-bg: #1e1e1e;            /* خلفية البطاقات */
+            --font-main: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--white);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.high-contrast {
+            background-color: #000;
+            color: #ff0;
+        }
+        body.high-contrast a,
+        body.high-contrast button,
+        body.high-contrast .card {
+            background-color: #000;
+            color: #ff0;
+            border-color: #ff0;
+        }
+        body.high-contrast .navbar,
+        body.high-contrast footer {
+            background-color: #111 !important;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary);
+            color: var(--white);
+            padding: 8px 15px;
+            z-index: 100;
+            text-decoration: none;
+            border-radius: 0 0 5px 0;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 10px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+        }
+        .btn:focus {
+            outline: 3px solid var(--accent);
+        }
+
+        .navbar {
+            background: var(--light);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+        }
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* قائمة اللغة */
+        .language-selector {
+            margin-right: 20px;
+        }
+        #languageSelect {
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: 1px solid #333;
+            background: var(--light);
+            color: var(--dark);
+            font-family: inherit;
+            cursor: pointer;
+        }
+        #languageSelect:focus {
+            outline: 2px solid var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        section {
+            padding: 60px 0;
+        }
+        section:nth-child(even) {
+            background-color: var(--light);
+        }
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            color: var(--primary);
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+            margin: 10px auto;
+        }
+
+        /* تم حذف قسم hero بالكامل */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .service-card {
+            background: var(--card-bg);
+            padding: 30px 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+            border: 1px solid #333;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        .service-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .service-card h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .package-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: 0.3s;
+            border: 1px solid #333;
+        }
+        .package-card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+        }
+        .package-header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+        }
+        .package-header h3 {
+            font-size: 1.8rem;
+        }
+        .package-body {
+            padding: 20px;
+        }
+        .package-body ul {
+            list-style: none;
+        }
+        .package-body li {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .package-body i {
+            color: var(--primary);
+            width: 20px;
+        }
+        .custom-package {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 15px;
+            grid-column: span 2;
+        }
+        .custom-package h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        .custom-package .btn {
+            background: var(--white);
+            color: var(--primary);
+            margin-top: 15px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        .team-member {
+            text-align: center;
+        }
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            margin-bottom: 15px;
+        }
+        .team-member h4 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        .team-member p {
+            color: var(--secondary);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .contact-form {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #333;
+            border-radius: 5px;
+            font-family: inherit;
+            background: var(--light);
+            color: var(--dark);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: 2px solid var(--primary);
+        }
+        .contact-info {
+            background: var(--primary);
+            color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .contact-info i {
+            margin-left: 10px;
+            width: 25px;
+        }
+        .contact-info p {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+        }
+        .map-placeholder {
+            margin-top: 20px;
+            height: 200px;
+            background: #333;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+        }
+
+        /* قسم التقييم */
+        .rating-section {
+            background: var(--light);
+            padding: 40px 0;
+        }
+        .rating-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            text-align: center;
+            border: 1px solid #333;
+        }
+        .stars {
+            direction: ltr;
+            unicode-bidi: bidi-override;
+            font-size: 2rem;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        .stars i {
+            color: #444;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .stars i.selected,
+        .stars i:hover,
+        .stars i:hover ~ i {
+            color: #f5b301;
+        }
+        .rating-container textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #333;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-family: inherit;
+            background: var(--light);
+            color: var(--dark);
+            resize: vertical;
+        }
+        .rating-container .btn {
+            margin-top: 10px;
+        }
+        #ratingMessage {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* قسم إدارة تكنولوجيا المعلومات */
+        .it-management {
+            background: var(--light);
+            padding: 40px 0;
+        }
+        .it-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .it-text {
+            flex: 2;
+        }
+        .it-stats {
+            flex: 1;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+        }
+        .stat-item {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .stat-item i {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+        .stat-item h4 {
+            font-size: 2rem;
+            color: var(--dark);
+        }
+
+        footer {
+            background: var(--light);
+            color: var(--dark);
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid #333;
+        }
+        .social-links {
+            margin: 20px 0;
+        }
+        .social-links a {
+            color: var(--dark);
+            margin: 0 10px;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        .accessibility-tools {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 999;
+        }
+        #highContrastToggle {
+            background: var(--light);
+            color: var(--dark);
+            border: 1px solid var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            .nav-menu {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 15px;
+            }
+            .nav-menu.active {
+                display: flex;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .custom-package {
+                grid-column: span 1;
+            }
+            .language-selector {
+                margin-right: 0;
+                margin-top: 10px;
+            }
+            .it-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo" data-i18n="logo">لوفينغ هومز</a>
+            <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#services" class="active" data-i18n="nav-services">الخدمات</a></li>
+                <li><a href="#packages" data-i18n="nav-packages">الحزم</a></li>
+                <li><a href="#about" data-i18n="nav-about">عن الشركة</a></li>
+                <li><a href="#it-management" data-i18n="nav-it">تقنية المعلومات</a></li>
+                <li><a href="#contact" data-i18n="nav-contact">اتصل بنا</a></li>
+                <li><a href="#rating" data-i18n="nav-rating">تقييم الموقع</a></li>
+            </ul>
+            <div class="language-selector">
+                <select id="languageSelect" aria-label="اختر اللغة">
+                    <option value="ar" selected>العربية</option>
+                    <option value="en">English</option>
+                    <option value="zh">中文</option>
+                    <option value="fr">Français</option>
+                    <option value="es">Español</option>
+                    <option value="de">Deutsch</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="pt">Português</option>
+                    <option value="ru">Русский</option>
+                    <option value="ja">日本語</option>
+                    <option value="ko">한국어</option>
+                    <option value="it">Italiano</option>
+                    <option value="tr">Türkçe</option>
+                    <option value="nl">Nederlands</option>
+                    <option value="pl">Polski</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <!-- تم حذف القسم الرئيسي (hero) حسب الطلب -->
+
+    <section id="services">
+        <div class="container">
+            <h2 data-i18n="services-title">خدماتنا المتميزة</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-cut"></i>
+                    <h3 data-i18n="service1-title">صالة حلاقة ومنتجع صحي</h3>
+                    <p data-i18n="service1-desc">جلسات عناية متكاملة وتدليل لكلبك.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-thermometer-half"></i>
+                    <h3 data-i18n="service2-title">تدفئة/تبريد أرضي</h3>
+                    <p data-i18n="service2-desc">غرف مجهزة بأحدث أنظمة التكييف وتلفزيون.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-shuttle-van"></i>
+                    <h3 data-i18n="service3-title">خدمة التوصيل</h3>
+                    <p data-i18n="service3-desc">نقل آمن من وإلى المكان.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-tree"></i>
+                    <h3 data-i18n="service4-title">مراعي خارجية آمنة</h3>
+                    <p data-i18n="service4-desc">مساحات خضراء للعب والمرح.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-dog"></i>
+                    <h3 data-i18n="service5-title">مراقبة 24/7</h3>
+                    <p data-i18n="service5-desc">كاميرات وفريق متواجد على مدار الساعة.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-first-aid"></i>
+                    <h3 data-i18n="service6-title">خدمات بيطرية 24 ساعة</h3>
+                    <p data-i18n="service6-desc">طبيب بيطري متفرغ للطوارئ.</p>
+                </div>
+                <!-- خدمات إضافية من المتطلبات -->
+                <div class="service-card">
+                    <i class="fas fa-eye"></i>
+                    <h3 data-i18n="service7-title">مراقبة الحيوانات الأليفة</h3>
+                    <p data-i18n="service7-desc">نظام كاميرات متطور لمتابعة كلبك أينما كان.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-hiking"></i>
+                    <h3 data-i18n="service8-title">التمشية في الغابات</h3>
+                    <p data-i18n="service8-desc">جولات يومية في أحضان الطبيعة.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3 data-i18n="service9-title">مساحة عشب خاصة</h3>
+                    <p data-i18n="service9-desc">حديقة خاصة لكلبك للاسترخاء واللعب.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-cubes"></i>
+                    <h3 data-i18n="service10-title">حظيرة لعب داخلية</h3>
+                    <p data-i18n="service10-desc">مساحة مغلقة وآمنة مليئة بالألعاب.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="packages">
+        <div class="container">
+            <h2 data-i18n="packages-title">حزم الإقامة</h2>
+            <div class="packages-grid">
+                <!-- الحزمة المميزة -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3 data-i18n="package1-name">المميزة</h3>
+                        <p data-i18n="package1-tag">رفاهية فائقة</p>
+                    </div>
+                    <div class="package-body">
+                        <ul>
+                            <li><i class="fas fa-check"></i> <span data-i18n="package1-feat1">المشي 4 مرات يومياً (30 دقيقة لكل مرة)</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="package1-feat2">4 أنشطة: تمشية في الغابات، ألعاب مائية، تدريب خفيف، جلسة تدليك</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="package1-feat3">مساحة عشب خاصة</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="package1-feat4">تحديثات يومية بالصور والفيديو</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="package1-feat5">مكافآت حسب الاتفاق</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- الحزمة الكلاسيكية -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3 data-i18n="package2-name">الكلاسيكية</h3>
+                        <p data-i18n="package2-tag">توازن مثالي</p>
+                    </div>
+                    <div class="package-body">
+                        <ul>
+                            <li><i class="fas fa-check"></i> <span data-i18n="package2-feat1">المشي 3 مرات يومياً</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="package2-feat2">3 أنشطة: حظيرة لعب داخلية، منطقة استرخاء، جلسة حلاقة وتنظيف</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="package2-feat3">منطقة لعب خارجية مشتركة</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="package2-feat4">تقارير يومية مختصرة</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- حزمة اليوم -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3 data-i18n="package3-name">اليوم</h3>
+                        <p data-i18n="package3-tag">رعاية نهارية</p>
+                    </div>
+                    <div class="package-body">
+                        <ul>
+                            <li><i class="fas fa-check"></i> <span data-i18n="package3-feat1">المشي مرتين يومياً</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="package3-feat2">منطقة لعب خارجية</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="package3-feat3">مسار الرشاقة</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="package3-feat4">حفر حفرة في الرمل (للمرح)</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- الحزمة المخصصة -->
+                <div class="custom-package">
+                    <h3 data-i18n="custom-title">حزمة مخصصة</h3>
+                    <p data-i18n="custom-desc">للإقامات الطويلة أو الكلاب ذات المتطلبات الإضافية. نصنع لكم تجربة فريدة.</p>
+                    <a href="#contact" class="btn" data-i18n="custom-btn">اتصل بنا لترتيب حزمة مخصصة</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- عن الشركة والفريق -->
+    <section id="about">
+        <div class="container">
+            <h2 data-i18n="about-title">عن لوفينغ هومز</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;" data-i18n="about-desc">نحن فريق من محبي الكلاب نقدم أفخم خدمات الرعاية في هونج كونج. نؤمن بأن كل كلب يستحق الأفضل، لذلك صممنا مرافقنا لتكون منزلًا ثانيًا لكلبك.</p>
+            <h3 style="text-align: center; margin-bottom: 30px;" data-i18n="team-title">فريق الرعاية</h3>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="الدكتور أحمد">
+                    <h4 data-i18n="team1-name">د. أحمد البيطري</h4>
+                    <p data-i18n="team1-role">استشاري بيطري - متفرغ 24 ساعة</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="سارة">
+                    <h4 data-i18n="team2-name">سارة محمد</h4>
+                    <p data-i18n="team2-role">مشرفة الرعاية - خبرة 10 سنوات</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/men/46.jpg" alt="خالد">
+                    <h4 data-i18n="team3-name">خالد العمري</h4>
+                    <p data-i18n="team3-role">مدرب كلاب محترف</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="لمى">
+                    <h4 data-i18n="team4-name">لمى حسن</h4>
+                    <p data-i18n="team4-role">أخصائية تغذية الحيوانات</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="محمد طلال">
+                    <h4 data-i18n="team5-name">محمد طلال</h4>
+                    <p data-i18n="team5-role">مدير تقنية المعلومات</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم إدارة تقنية المعلومات -->
+    <section id="it-management" class="it-management">
+        <div class="container">
+            <h2 data-i18n="it-title">إدارة الموقع بتقنية المعلومات</h2>
+            <div class="it-content">
+                <div class="it-text">
+                    <p data-i18n="it-desc1">في لوفينغ هومز، نعتمد على أحدث تقنيات المعلومات لضمان تجربة سلسة وآمنة لعملائنا. فريق تقنية المعلومات لديه مسؤولية كاملة عن إدارة الموقع الإلكتروني وتطويره بشكل مستمر، لضمان:</p>
+                    <ul style="margin-top: 20px; list-style: none;">
+                        <li><i class="fas fa-check" style="color: var(--primary); margin-left: 10px;"></i> <span data-i18n="it-feat1">توفر الموقع على مدار الساعة وبدون انقطاع.</span></li>
+                        <li><i class="fas fa-check" style="color: var(--primary); margin-left: 10px;"></i> <span data-i18n="it-feat2">سرعة التحميل وتحسين الأداء على جميع الأجهزة.</span></li>
+                        <li><i class="fas fa-check" style="color: var(--primary); margin-left: 10px;"></i> <span data-i18n="it-feat3">حماية بيانات العملاء وتشفيرها.</span></li>
+                        <li><i class="fas fa-check" style="color: var(--primary); margin-left: 10px;"></i> <span data-i18n="it-feat4">تحديث المحتوى وإضافة صور وفيديوهات جديدة.</span></li>
+                        <li><i class="fas fa-check" style="color: var(--primary); margin-left: 10px;"></i> <span data-i18n="it-feat5">تطوير ميزات جديدة بناءً على احتياجات العملاء.</span></li>
+                    </ul>
+                </div>
+                <div class="it-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-clock"></i>
+                        <h4>99.9%</h4>
+                        <p data-i18n="stat1">نسبة التشغيل</p>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <h4>0.5s</h4>
+                        <p data-i18n="stat2">متوسط سرعة التحميل</p>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>256-bit</h4>
+                        <p data-i18n="stat3">تشفير البيانات</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الاتصال -->
+    <section id="contact">
+        <div class="container">
+            <h2 data-i18n="contact-title">اتصل بنا</h2>
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <h3 data-i18n="form-title">أرسل استفسارك</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" data-i18n="label-name">اسم المالك</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-i18n="label-email">البريد الإلكتروني</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" data-i18n="label-phone">رقم الهاتف</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="dogName" data-i18n="label-dogname">اسم الكلب</label>
+                            <input type="text" id="dogName" name="dogName">
+                        </div>
+                        <div class="form-group">
+                            <label for="breed" data-i18n="label-breed">سلالة الكلب</label>
+                            <select id="breed" name="breed">
+                                <option value="" data-i18n="breed-option0">اختر السلالة</option>
+                                <option value="small" data-i18n="breed-option1">صغير (مثل شيواوا)</option>
+                                <option value="medium" data-i18n="breed-option2">متوسط (مثل بيغل)</option>
+                                <option value="large" data-i18n="breed-option3">كبير (مثل لابرادور)</option>
+                                <option value="giant" data-i18n="breed-option4">عملاق (مثل الدانماركي)</option>
+                                <option value="other" data-i18n="breed-option5">أخرى</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="age" data-i18n="label-age">عمر الكلب (سنوات)</label>
+                            <input type="number" id="age" name="age" min="0" max="20">
+                        </div>
+                        <div class="form-group">
+                            <label for="serviceType" data-i18n="label-servicetype">نوع الخدمة المطلوبة</label>
+                            <select id="serviceType" name="serviceType">
+                                <option value="inquiry" data-i18n="service-option0">استفسار عام</option>
+                                <option value="short" data-i18n="service-option1">إقامة قصيرة</option>
+                                <option value="long" data-i18n="service-option2">إقامة طويلة</option>
+                                <option value="daycare" data-i18n="service-option3">رعاية يومية</option>
+                                <option value="custom" data-i18n="service-option4">حزمة مخصصة</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-i18n="label-message">رسالتك</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn" data-i18n="form-submit">إرسال</button>
+                    </form>
+                    <div id="formMessage" style="margin-top: 15px;"></div>
+                </div>
+                <div class="contact-info">
+                    <h3 data-i18n="contact-info-title">معلومات الاتصال المباشر</h3>
+                    <p><i class="fas fa-phone-alt"></i> +852 1234 5678</p>
+                    <p><i class="fab fa-whatsapp"></i> +852 8765 4321</p>
+                    <p><i class="fas fa-envelope"></i> info@lovinghomes.hk</p>
+                    <p><i class="fas fa-map-marker-alt"></i> <span data-i18n="address">12 شارع السعادة، هونج كونج</span></p>
+                    <div class="map-placeholder">
+                        <i class="fas fa-map" style="font-size: 3rem; opacity: 0.5;"></i>
+                        <p style="margin-right: 10px;" data-i18n="map-placeholder">خريطة الموقع (جوجل)</p>
+                    </div>
+                    <p style="margin-top: 20px;"><strong data-i18n="hours-label">ساعات العمل:</strong> <span data-i18n="hours-value">الخدمات البيطرية 24 ساعة</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تقييم الموقع -->
+    <section id="rating" class="rating-section">
+        <div class="container">
+            <h2 data-i18n="rating-title">تقييم الموقع</h2>
+            <div class="rating-container">
+                <div class="stars" id="stars">
+                    <i class="fas fa-star" data-value="1"></i>
+                    <i class="fas fa-star" data-value="2"></i>
+                    <i class="fas fa-star" data-value="3"></i>
+                    <i class="fas fa-star" data-value="4"></i>
+                    <i class="fas fa-star" data-value="5"></i>
+                </div>
+                <textarea id="ratingComment" placeholder="اكتب تعليقك هنا..." rows="4"></textarea>
+                <button id="submitRating" class="btn" data-i18n="rating-submit">إرسال التقييم</button>
+                <div id="ratingMessage"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 لوفينغ هومز - جميع الحقوق محفوظة</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="accessibility-tools">
+        <button id="highContrastToggle" aria-label="تفعيل وضع التباين العالي"><i class="fas fa-adjust"></i></button>
+    </div>
+
+    <script>
+        // قائمة الجوال
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // تمييز الرابط النشط عند التمرير
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // نموذج الاتصال
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (!name || !email || !message) {
+                formMessage.innerHTML = '<p style="color: red;">يرجى ملء جميع الحقول المطلوبة.</p>';
+                return;
+            }
+
+            formMessage.innerHTML = '<p style="color: green;">تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.</p>';
+            contactForm.reset();
+        });
+
+        // وضع التباين العالي
+        const highContrastToggle = document.getElementById('highContrastToggle');
+        highContrastToggle.addEventListener('click', () => {
+            document.body.classList.toggle('high-contrast');
+        });
+
+        // نظام التقييم بالنجوم
+        const stars = document.querySelectorAll('#stars i');
+        let currentRating = 0;
+
+        stars.forEach(star => {
+            star.addEventListener('mouseover', function() {
+                const value = this.getAttribute('data-value');
+                highlightStars(value);
+            });
+
+            star.addEventListener('mouseout', function() {
+                highlightStars(currentRating);
+            });
+
+            star.addEventListener('click', function() {
+                currentRating = this.getAttribute('data-value');
+                highlightStars(currentRating);
+            });
+        });
+
+        function highlightStars(value) {
+            stars.forEach(star => {
+                if (star.getAttribute('data-value') <= value) {
+                    star.classList.add('selected');
+                } else {
+                    star.classList.remove('selected');
+                }
+            });
+        }
+
+        document.getElementById('submitRating').addEventListener('click', function() {
+            const comment = document.getElementById('ratingComment').value.trim();
+            const ratingMessage = document.getElementById('ratingMessage');
+
+            if (currentRating == 0) {
+                ratingMessage.innerHTML = '<p style="color: red;">الرجاء اختيار عدد النجوم.</p>';
+                return;
+            }
+
+            ratingMessage.innerHTML = `<p style="color: green;">شكراً لتقييمك! لقد منحتنا ${currentRating} نجوم. تعليقك: "${comment}"</p>`;
+        });
+
+        // ===== نظام الترجمة =====
+        const translations = {
+            ar: {
+                logo: "لوفينغ هومز",
+                "nav-services": "الخدمات",
+                "nav-packages": "الحزم",
+                "nav-about": "عن الشركة",
+                "nav-it": "تقنية المعلومات",
+                "nav-contact": "اتصل بنا",
+                "nav-rating": "تقييم الموقع",
+                "services-title": "خدماتنا المتميزة",
+                "service1-title": "صالة حلاقة ومنتجع صحي",
+                "service1-desc": "جلسات عناية متكاملة وتدليل لكلبك.",
+                "service2-title": "تدفئة/تبريد أرضي",
+                "service2-desc": "غرف مجهزة بأحدث أنظمة التكييف وتلفزيون.",
+                "service3-title": "خدمة التوصيل",
+                "service3-desc": "نقل آمن من وإلى المكان.",
+                "service4-title": "مراعي خارجية آمنة",
+                "service4-desc": "مساحات خضراء للعب والمرح.",
+                "service5-title": "مراقبة 24/7",
+                "service5-desc": "كاميرات وفريق متواجد على مدار الساعة.",
+                "service6-title": "خدمات بيطرية 24 ساعة",
+                "service6-desc": "طبيب بيطري متفرغ للطوارئ.",
+                "service7-title": "مراقبة الحيوانات الأليفة",
+                "service7-desc": "نظام كاميرات متطور لمتابعة كلبك أينما كان.",
+                "service8-title": "التمشية في الغابات",
+                "service8-desc": "جولات يومية في أحضان الطبيعة.",
+                "service9-title": "مساحة عشب خاصة",
+                "service9-desc": "حديقة خاصة لكلبك للاسترخاء واللعب.",
+                "service10-title": "حظيرة لعب داخلية",
+                "service10-desc": "مساحة مغلقة وآمنة مليئة بالألعاب.",
+                "packages-title": "حزم الإقامة",
+                "package1-name": "المميزة",
+                "package1-tag": "رفاهية فائقة",
+                "package1-feat1": "المشي 4 مرات يومياً (30 دقيقة لكل مرة)",
+                "package1-feat2": "4 أنشطة: تمشية في الغابات، ألعاب مائية، تدريب خفيف، جلسة تدليك",
+                "package1-feat3": "مساحة عشب خاصة",
+                "package1-feat4": "تحديثات يومية بالصور والفيديو",
+                "package1-feat5": "مكافآت حسب الاتفاق",
+                "package2-name": "الكلاسيكية",
+                "package2-tag": "توازن مثالي",
+                "package2-feat1": "المشي 3 مرات يومياً",
+                "package2-feat2": "3 أنشطة: حظيرة لعب داخلية، منطقة استرخاء، جلسة حلاقة وتنظيف",
+                "package2-feat3": "منطقة لعب خارجية مشتركة",
+                "package2-feat4": "تقارير يومية مختصرة",
+                "package3-name": "اليوم",
+                "package3-tag": "رعاية نهارية",
+                "package3-feat1": "المشي مرتين يومياً",
+                "package3-feat2": "منطقة لعب خارجية",
+                "package3-feat3": "مسار الرشاقة",
+                "package3-feat4": "حفر حفرة في الرمل (للمرح)",
+                "custom-title": "حزمة مخصصة",
+                "custom-desc": "للإقامات الطويلة أو الكلاب ذات المتطلبات الإضافية. نصنع لكم تجربة فريدة.",
+                "custom-btn": "اتصل بنا لترتيب حزمة مخصصة",
+                "about-title": "عن لوفينغ هومز",
+                "about-desc": "نحن فريق من محبي الكلاب نقدم أفخم خدمات الرعاية في هونج كونج. نؤمن بأن كل كلب يستحق الأفضل، لذلك صممنا مرافقنا لتكون منزلًا ثانيًا لكلبك.",
+                "team-title": "فريق الرعاية",
+                "team1-name": "د. أحمد البيطري",
+                "team1-role": "استشاري بيطري - متفرغ 24 ساعة",
+                "team2-name": "سارة محمد",
+                "team2-role": "مشرفة الرعاية - خبرة 10 سنوات",
+                "team3-name": "خالد العمري",
+                "team3-role": "مدرب كلاب محترف",
+                "team4-name": "لمى حسن",
+                "team4-role": "أخصائية تغذية الحيوانات",
+                "team5-name": "محمد طلال",
+                "team5-role": "مدير تقنية المعلومات",
+                "it-title": "إدارة الموقع بتقنية المعلومات",
+                "it-desc1": "في لوفينغ هومز، نعتمد على أحدث تقنيات المعلومات لضمان تجربة سلسة وآمنة لعملائنا. فريق تقنية المعلومات لديه مسؤولية كاملة عن إدارة الموقع الإلكتروني وتطويره بشكل مستمر، لضمان:",
+                "it-feat1": "توفر الموقع على مدار الساعة وبدون انقطاع.",
+                "it-feat2": "سرعة التحميل وتحسين الأداء على جميع الأجهزة.",
+                "it-feat3": "حماية بيانات العملاء وتشفيرها.",
+                "it-feat4": "تحديث المحتوى وإضافة صور وفيديوهات جديدة.",
+                "it-feat5": "تطوير ميزات جديدة بناءً على احتياجات العملاء.",
+                "stat1": "نسبة التشغيل",
+                "stat2": "متوسط سرعة التحميل",
+                "stat3": "تشفير البيانات",
+                "contact-title": "اتصل بنا",
+                "form-title": "أرسل استفسارك",
+                "label-name": "اسم المالك",
+                "label-email": "البريد الإلكتروني",
+                "label-phone": "رقم الهاتف",
+                "label-dogname": "اسم الكلب",
+                "label-breed": "سلالة الكلب",
+                "breed-option0": "اختر السلالة",
+                "breed-option1": "صغير (مثل شيواوا)",
+                "breed-option2": "متوسط (مثل بيغل)",
+                "breed-option3": "كبير (مثل لابرادور)",
+                "breed-option4": "عملاق (مثل الدانماركي)",
+                "breed-option5": "أخرى",
+                "label-age": "عمر الكلب (سنوات)",
+                "label-servicetype": "نوع الخدمة المطلوبة",
+                "service-option0": "استفسار عام",
+                "service-option1": "إقامة قصيرة",
+                "service-option2": "إقامة طويلة",
+                "service-option3": "رعاية يومية",
+                "service-option4": "حزمة مخصصة",
+                "label-message": "رسالتك",
+                "form-submit": "إرسال",
+                "contact-info-title": "معلومات الاتصال المباشر",
+                "address": "12 شارع السعادة، هونج كونج",
+                "map-placeholder": "خريطة الموقع (جوجل)",
+                "hours-label": "ساعات العمل:",
+                "hours-value": "الخدمات البيطرية 24 ساعة",
+                "rating-title": "تقييم الموقع",
+                "rating-submit": "إرسال التقييم"
+            },
+            en: {
+                logo: "Loving Homes",
+                "nav-services": "Services",
+                "nav-packages": "Packages",
+                "nav-about": "About",
+                "nav-it": "IT Management",
+                "nav-contact": "Contact",
+                "nav-rating": "Rate Us",
+                "services-title": "Our Premium Services",
+                "service1-title": "Grooming Salon & Spa",
+                "service1-desc": "Complete care sessions and pampering for your dog.",
+                "service2-title": "Underfloor Heating/Cooling",
+                "service2-desc": "Rooms equipped with the latest AC systems and TV.",
+                "service3-title": "Pickup & Drop-off Service",
+                "service3-desc": "Safe transportation to and from the facility.",
+                "service4-title": "Safe Outdoor Pastures",
+                "service4-desc": "Green spaces for play and fun.",
+                "service5-title": "24/7 Monitoring",
+                "service5-desc": "Cameras and team available around the clock.",
+                "service6-title": "24/7 Veterinary Services",
+                "service6-desc": "Full-time vet for emergencies.",
+                "service7-title": "Pet Monitoring",
+                "service7-desc": "Advanced camera system to follow your dog wherever they are.",
+                "service8-title": "Forest Walks",
+                "service8-desc": "Daily tours in the heart of nature.",
+                "service9-title": "Private Grass Area",
+                "service9-desc": "Private garden for your dog to relax and play.",
+                "service10-title": "Indoor Playpen",
+                "service10-desc": "Safe indoor space full of toys.",
+                "packages-title": "Stay Packages",
+                "package1-name": "Premium",
+                "package1-tag": "Ultimate Luxury",
+                "package1-feat1": "4 walks daily (30 mins each)",
+                "package1-feat2": "4 activities: forest walks, water games, light training, massage session",
+                "package1-feat3": "Private grass area",
+                "package1-feat4": "Daily photo and video updates",
+                "package1-feat5": "Treats as agreed",
+                "package2-name": "Classic",
+                "package2-tag": "Perfect Balance",
+                "package2-feat1": "3 walks daily",
+                "package2-feat2": "3 activities: indoor playpen, relaxation area, grooming session",
+                "package2-feat3": "Shared outdoor play area",
+                "package2-feat4": "Brief daily reports",
+                "package3-name": "Day Care",
+                "package3-tag": "Daytime Care",
+                "package3-feat1": "2 walks daily",
+                "package3-feat2": "Outdoor play area",
+                "package3-feat3": "Agility course",
+                "package3-feat4": "Digging pit (for fun)",
+                "custom-title": "Custom Package",
+                "custom-desc": "For long stays or dogs with special needs. We create a unique experience for you.",
+                "custom-btn": "Contact us to arrange a custom package",
+                "about-title": "About Loving Homes",
+                "about-desc": "We are a team of dog lovers offering the finest care services in Hong Kong. We believe every dog deserves the best, so we designed our facilities to be a second home for your dog.",
+                "team-title": "Care Team",
+                "team1-name": "Dr. Ahmed Al-Baitari",
+                "team1-role": "Veterinary Consultant - 24/7",
+                "team2-name": "Sara Mohammed",
+                "team2-role": "Care Supervisor - 10 years experience",
+                "team3-name": "Khaled Al-Omari",
+                "team3-role": "Professional Dog Trainer",
+                "team4-name": "Lama Hassan",
+                "team4-role": "Animal Nutrition Specialist",
+                "team5-name": "Mohammed Tallal",
+                "team5-role": "IT Manager",
+                "it-title": "Website Management by IT",
+                "it-desc1": "At Loving Homes, we use the latest information technologies to ensure a smooth and secure experience for our customers. The IT team is fully responsible for managing and continuously developing the website to ensure:",
+                "it-feat1": "24/7 uptime and no interruptions.",
+                "it-feat2": "Fast loading and optimized performance on all devices.",
+                "it-feat3": "Customer data protection and encryption.",
+                "it-feat4": "Content updates and adding new photos/videos.",
+                "it-feat5": "Developing new features based on customer needs.",
+                "stat1": "Uptime",
+                "stat2": "Avg. Load Speed",
+                "stat3": "Data Encryption",
+                "contact-title": "Contact Us",
+                "form-title": "Send Your Inquiry",
+                "label-name": "Owner's Name",
+                "label-email": "Email",
+                "label-phone": "Phone Number",
+                "label-dogname": "Dog's Name",
+                "label-breed": "Dog Breed",
+                "breed-option0": "Select breed",
+                "breed-option1": "Small (e.g., Chihuahua)",
+                "breed-option2": "Medium (e.g., Beagle)",
+                "breed-option3": "Large (e.g., Labrador)",
+                "breed-option4": "Giant (e.g., Great Dane)",
+                "breed-option5": "Other",
+                "label-age": "Dog's Age (years)",
+                "label-servicetype": "Service Type",
+                "service-option0": "General Inquiry",
+                "service-option1": "Short Stay",
+                "service-option2": "Long Stay",
+                "service-option3": "Day Care",
+                "service-option4": "Custom Package",
+                "label-message": "Your Message",
+                "form-submit": "Send",
+                "contact-info-title": "Direct Contact Info",
+                "address": "12 Happiness Street, Hong Kong",
+                "map-placeholder": "Google Map",
+                "hours-label": "Working Hours:",
+                "hours-value": "Veterinary services 24/7",
+                "rating-title": "Rate Us",
+                "rating-submit": "Submit Rating"
+            }
+        };
+
+        function changeLanguage(lang) {
+            if (!translations[lang]) return;
+
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') {
+                        if (el.hasAttribute('placeholder')) {
+                            el.setAttribute('placeholder', translations[lang][key]);
+                        } else if (el.tagName === 'OPTION') {
+                            el.textContent = translations[lang][key];
+                        }
+                    } else {
+                        el.textContent = translations[lang][key];
+                    }
+                }
+            });
+
+            if (lang === 'ar') {
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.documentElement.setAttribute('lang', 'ar');
+            } else {
+                document.documentElement.setAttribute('dir', 'ltr');
+                document.documentElement.setAttribute('lang', lang);
+            }
+        }
+
+        document.getElementById('languageSelect').addEventListener('change', function(e) {
+            changeLanguage(e.target.value);
+        });
+
+        changeLanguage('ar');
+    </script>
+</body>
+</html>
